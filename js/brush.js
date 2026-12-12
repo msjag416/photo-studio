@@ -84,9 +84,9 @@ function setTool(id) {
   const t = toolById(id);
   S.tool = t;
   S.opt = t.opts ? t.opts[0].id : null;
-  // Where brushing is allowed: the selected face (a bigger head area for hair colour and for
-  // reshaping, so the cheek and jaw edges can move), or everywhere.
-  S.faceMask = S.face ? faceMask(S.face, S.img.width, S.img.height, t.id === 'hair' || t.id === 'reshape' ? 'head' : 'face') : null;
+  // Where brushing is allowed: the selected face (a bigger head area for hair colour), or
+  // everywhere. Reshape works on the whole photo, so shoulders, arms and waist can move too.
+  S.faceMask = S.face && t.id !== 'reshape' ? faceMask(S.face, S.img.width, S.img.height, t.id === 'hair' ? 'head' : 'face') : null;
   $('#brushStrength').value = t.strength;
   // Reshaping cheeks, lips or a jaw needs a wide, soft brush.
   if (t.id === 'reshape' && Number($('#brushSize').value) < 120) $('#brushSize').value = 120;
